@@ -1,0 +1,77 @@
+{% extends 'layout.html' %}
+
+{% block title %}Blood Request Management - Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold"><i class="fas fa-tasks me-3"></i>Request Management</h1>
+        <a href="{{ url_for('dashboard_admin') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+            <h5 class="mb-0">All Blood Requests</h5>
+        </div>
+        <div class="card-body">
+            {% if requests %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Req ID</th>
+                            <th>Requester</th>
+                            <th>Blood Group</th>
+                            <th>Quantity</th>
+                            <th>Location</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+                            <td>#{{ req[0] }}</td>
+                            <td><i class="fas fa-user me-2 text-muted"></i>{{ req[1] }}</td>
+                            <td><span class="badge bg-danger">{{ req[2] }}</span></td>
+                            <td>{{ req[3] }} units</td>
+                            <td>{{ req[4] }}</td>
+                            <td>{{ req[7].strftime('%d %b, %Y') }}</td>
+                            <td>
+                                {% if req[6] == 'Pending' %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif req[6] == 'Approved' %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% elif req[6] == 'Rejected' %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% endif %}
+                            </td>
+                            <td style="min-width: 200px;">
+                                <form action="{{ url_for('update_request_status', request_id=req[0]) }}" method="POST" class="d-flex">
+                                    <select name="status" class="form-select form-select-sm me-2">
+                                        <option value="Pending" {% if req[6] == 'Pending' %}selected{% endif %}>Pending</option>
+                                        <option value="Approved" {% if req[6] == 'Approved' %}selected{% endif %}>Approve</option>
+                                        <option value="Rejected" {% if req[6] == 'Rejected' %}selected{% endif %}>Reject</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center p-5">
+                <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                <h4>No Blood Requests Found</h4>
+                <p class="text-muted">There are currently no pending or completed blood requests in the system.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

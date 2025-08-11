@@ -1,0 +1,75 @@
+{% extends 'layout.html' %}
+
+{% block title %}Welcome - Blood Bank{% endblock %}
+
+{% block body %}
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <div class="container-fluid py-5">
+        <i class="fas fa-hand-holding-heart fa-3x text-danger mb-3"></i>
+        <h1 class="display-4 fw-bold">Welcome to BloodBank</h1>
+        <p class="fs-4 text-muted">A single donation can save up to three lives. Join our community today.</p>
+        {% if not session.logged_in %}
+        <a href="{{ url_for('register') }}" class="btn btn-danger btn-lg mt-3" type="button">
+            <i class="fas fa-user-plus me-2"></i>Become a Donor
+        </a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-secondary btn-lg mt-3" type="button">
+            <i class="fas fa-sign-in-alt me-2"></i>Login
+        </a>
+        {% else %}
+        <a href="{{ url_for('dashboard_user') if session.role != 'admin' else url_for('dashboard_admin') }}" class="btn btn-danger btn-lg mt-3" type="button">
+            <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container px-4 py-5" id="how-it-works">
+    <h2 class="pb-2 border-bottom text-center">How It Works</h2>
+    <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+        <div class="col d-flex align-items-start text-center">
+            <div class="w-100">
+                <div class="icon-square bg-danger text-light d-inline-flex align-items-center justify-content-center fs-4 rounded-3 mb-3">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3 class="fs-5">1. Register</h3>
+                <p>Create an account with your details and blood group to become part of our community.</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start text-center">
+            <div class="w-100">
+                <div class="icon-square bg-danger text-light d-inline-flex align-items-center justify-content-center fs-4 rounded-3 mb-3">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="fs-5">2. Search for Donors</h3>
+                <p>Find available donors in your area by searching with a specific blood group.</p>
+            </div>
+        </div>
+        <div class="col d-flex align-items-start text-center">
+            <div class="w-100">
+                <div class="icon-square bg-danger text-light d-inline-flex align-items-center justify-content-center fs-4 rounded-3 mb-3">
+                    <i class="fas fa-hand-holding-medical"></i>
+                </div>
+                <h3 class="fs-5">3. Donate or Request</h3>
+                <p>Connect with donors or make a blood request when you are in need.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container col-xl-10 col-xxl-8 px-4 py-5">
+    <div class="row align-items-center g-lg-5 py-5">
+        <div class="col-lg-7 text-center text-lg-start">
+            <h1 class="display-4 fw-bold lh-1 mb-3">Find a Blood Donor</h1>
+            <p class="col-lg-10 fs-4">Are you in need of blood? Log in to your account to search for available donors near you and make a life-saving connection.</p>
+        </div>
+        <div class="col-md-10 mx-auto col-lg-5">
+            <div class="p-4 p-md-5 border rounded-3 bg-light text-center">
+                <i class="fas fa-tint fa-3x text-danger mb-3"></i>
+                <h3 class="mb-3">Ready to Help?</h3>
+                <p>Your small effort can make a big difference.</p>
+                <a href="{{ url_for('search_donors') }}" class="btn btn-danger btn-lg w-100">Search Donors Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

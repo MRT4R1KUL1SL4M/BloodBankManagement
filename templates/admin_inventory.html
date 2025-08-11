@@ -1,0 +1,76 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-danger">🩸 Blood Inventory Management</h2>
+        <hr class="w-25 mx-auto border-danger">
+    </div>
+
+    <div class="row g-4">
+        <!-- Left: Current Stock -->
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">📦 Current Blood Stock</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-hover table-bordered text-center align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Blood Group</th>
+                                <th>Units Available</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in inventory %}
+                            <tr>
+                                <td>
+                                    <span class="badge bg-danger fs-6 px-3 py-2">{{ item[0] }}</span>
+                                </td>
+                                <td class="fw-semibold">{{ item[1] or '0' }} units</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="2" class="text-muted">No inventory data found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Update Form -->
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">✏️ Update Stock</h5>
+                </div>
+                <div class="card-body bg-light">
+                    <form action="{{ url_for('manage_inventory') }}" method="POST">
+                        <div class="mb-3">
+                            <label for="blood_group_id" class="form-label fw-bold">Select Blood Group</label>
+                            <select name="blood_group_id" class="form-select" required>
+                                <option value="">-- Select Blood Group --</option>
+                                {% for group in all_blood_groups %}
+                                    <option value="{{ group[0] }}">{{ group[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="units" class="form-label fw-bold">Set Available Units</label>
+                            <input type="number" name="units" class="form-control" required min="0" placeholder="e.g., 10">
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 fw-bold">
+                            ✅ Update Stock
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

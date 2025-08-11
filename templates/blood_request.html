@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white text-center">
+                    <h3 class="mb-0">🩸 Submit a Blood Request</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="">
+                        <div class="mb-3">
+                            <label for="blood_group" class="form-label fw-bold">Required Blood Group</label>
+                            <select name="blood_group" class="form-select" required>
+                                <option value="">Select Blood Group</option>
+                                {% for group in blood_groups %}
+                                <option value="{{ group[0] }}">{{ group[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="quantity" class="form-label fw-bold">Quantity (in Units/Bags)</label>
+                            <input type="number" name="quantity" class="form-control" required min="1" placeholder="e.g. 2">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="location" class="form-label fw-bold">Hospital / Location</label>
+                            <input type="text" name="location" class="form-control" required placeholder="Enter hospital or location">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="reason" class="form-label fw-bold">Reason for Request</label>
+                            <textarea name="reason" class="form-control" rows="3" placeholder="Mention the purpose, e.g., surgery, accident, etc."></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-danger px-4 py-2 fw-bold">Submit Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'layout.html' %}
+
+{% block title %}Edit User - Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold"><i class="fas fa-user-edit me-3"></i>Edit User</h1>
+        <a href="{{ url_for('admin_user_list') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to User List
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light py-3">
+            <h5 class="mb-0">Editing Profile for: <span class="text-primary">{{ user[1] }}</span></h5>
+        </div>
+        <div class="card-body p-4">
+            <form method="POST" action="{{ url_for('edit_user', user_id=user[0]) }}">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" name="name" id="name" class="form-control" value="{{ user[1] }}" placeholder="Full Name" required>
+                            <label for="name">Full Name</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="email" name="email" id="email" class="form-control" value="{{ user[2] }}" placeholder="Email Address" required>
+                            <label for="email">Email Address</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="tel" name="phone" id="phone" class="form-control" value="{{ user[3] }}" placeholder="Phone Number" required>
+                            <label for="phone">Phone Number</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <select name="blood_group" id="blood_group" class="form-select" required>
+                                <option value="">Select a group</option>
+                                {% for group in blood_groups %}
+                                <option value="{{ group[0] }}" {% if group[0] == user[5] %}selected{% endif %}>
+                                    {{ group[1] }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <label for="blood_group">Blood Group</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <select name="role" id="role" class="form-select" required>
+                                <option value="donor" {% if user[7] == 'donor' %}selected{% endif %}>Donor</option>
+                                <option value="recipient" {% if user[7] == 'recipient' %}selected{% endif %}>Recipient</option>
+                                <option value="admin" {% if user[7] == 'admin' %}selected{% endif %}>Admin</option>
+                            </select>
+                            <label for="role">User Role</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-center">
+                        <div class="form-check form-switch form-control-lg p-0">
+                             <label class="form-check-label" for="is_available">Available to Donate</label>
+                             <input class="form-check-input float-end" type="checkbox" name="is_available" id="is_available" role="switch" {% if user[8] %}checked{% endif %}>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+
+                <div class="text-end">
+                    <a href="{{ url_for('admin_user_list') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Update User
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
